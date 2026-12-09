@@ -1,0 +1,36 @@
+
+name: Build seMethods Application
+
+on: push
+
+jobs:
+  build:
+    name: Build Java application and Docker image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '27-ea'
+          cache: maven
+
+      - name: Check Java version
+        run: java --version
+
+      - name: Build application with Maven
+        run: mvn --batch-mode package
+
+      - name: Build Docker image
+        run: docker build -t semethods .
+
+      - name: Run Docker container
+        run: docker run --name semethods-container semethods
+
+      - name: Display container logs
+        if: always()
+        run: docker logs semethods-container
