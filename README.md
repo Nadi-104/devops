@@ -1,7 +1,7 @@
 
 # seMethods
 
-Software Engineering Methods project.
+Software Engineering Methods Project.
 
 ## Technologies
 
@@ -11,3 +11,5 @@ Software Engineering Methods project.
 - Git
 - GitHub
 - Docker
+
+![workflow](https://github.com/Nadi-104/seMethods/actions/workflows/main.yml/badge.svg)
