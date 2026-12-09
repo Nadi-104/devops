@@ -12,4 +12,4 @@ Software Engineering Methods Project.
 - GitHub
 - Docker
 
-![workflow](https://github.com/Nadi-104/seMethods/actions/workflows/main.yml/badge.svg)
+![workflow](https://github.com/Nadi-104/devops/actions/workflows/main.yml/badge.svg)
