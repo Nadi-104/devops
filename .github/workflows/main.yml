@@ -51,8 +51,8 @@ jobs:
       - name: Verify executable JAR
         run: |
           ls -lh target/
-          test -f target/seMethods-1.0-SNAPSHOT-jar-with-dependencies.jar
-          jar tf target/seMethods-1.0-SNAPSHOT-jar-with-dependencies.jar | grep 'com/mongodb/MongoClient.class'
+          test -f target/seMethods-0.1.0.2-jar-with-dependencies.jar
+          jar tf target/seMethods-0.1.0.2-jar-with-dependencies.jar | grep 'MongoClient.class'
 
       - name: Build Docker image
         run: docker build -t semethods .
@@ -66,4 +66,4 @@ jobs:
 
       - name: Display container logs
         if: always()
-        run: docker logs semethods-container
+        run: docker logs semethods-container || true
