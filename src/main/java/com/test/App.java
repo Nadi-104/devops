@@ -1,3 +1,4 @@
+
 package com.test;
 
 import com.mongodb.MongoClient;
@@ -9,7 +10,7 @@ public class App {
     public static void main(String[] args) {
 
         MongoClient mongoClient =
-                new MongoClient("localhost", 27000);
+                new MongoClient("mongo-dbserver", 27017);
 
         MongoDatabase database =
                 mongoClient.getDatabase("mydb");

@@ -1,7 +1,8 @@
+
 FROM eclipse-temurin:27-jre-ubi10-minimal
 
-COPY ./target/classes/com /tmp/com
+COPY ./target/seMethods-1.0-SNAPSHOT-jar-with-dependencies.jar /app/
 
-WORKDIR /tmp
+WORKDIR /app
 
-ENTRYPOINT ["java", "com.test.App"]
+ENTRYPOINT ["java", "-jar", "seMethods-1.0-SNAPSHOT-jar-with-dependencies.jar"]
