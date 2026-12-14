@@ -22,15 +22,48 @@ jobs:
       - name: Check Java version
         run: java --version
 
-      - name: Build application with Maven
-        run: mvn --batch-mode package
+      - name: Create Docker network
+        run: docker network create --driver bridge se-methods
+
+      - name: Start MongoDB
+        run: |
+          docker run -d \
+            --name mongo-dbserver \
+            --network se-methods \
+            mongo:latest
+
+      - name: Wait for MongoDB
+        run: |
+          for i in {1..60}; do
+            if docker exec mongo-dbserver mongosh --quiet --eval "db.adminCommand('ping')" > /dev/null 2>&1; then
+              echo "MongoDB is ready"
+              exit 0
+            fi
+            echo "Waiting for MongoDB..."
+            sleep 2
+          done
+          echo "MongoDB did not become ready"
+          exit 1
+
+      - name: Build executable JAR with Maven
+        run: mvn --batch-mode clean package
+
+      - name: Verify executable JAR
+        run: |
+          ls -lh target/
+          test -f target/seMethods-0.1.0.2-jar-with-dependencies.jar
+          jar tf target/seMethods-0.1.0.2-jar-with-dependencies.jar | grep 'MongoClient.class'
 
       - name: Build Docker image
         run: docker build -t semethods .
 
       - name: Run Docker container
-        run: docker run --name semethods-container semethods
+        run: |
+          docker run \
+            --network se-methods \
+            --name semethods-container \
+            semethods
 
       - name: Display container logs
         if: always()
-        run: docker logs semethods-container
+        run: docker logs semethods-container || true
