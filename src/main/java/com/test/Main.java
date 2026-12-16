@@ -1,17 +1,41 @@
+
 package com.test;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3307/";
+        String username = "testuser";
+        String password = "testtest";
+
+        try (
+                Connection connection =
+                        DriverManager.getConnection(url, username, password);
+                Statement statement = connection.createStatement()
+        ) {
+            System.out.println("MySQL connected successfully!");
+
+            ResultSet result = statement.executeQuery("SELECT VERSION()");
+
+            if (result.next()) {
+                System.out.println("MySQL Version: " + result.getString(1));
+            }
+
+            ResultSet databases = statement.executeQuery("SHOW DATABASES");
+
+            System.out.println("Available databases:");
+
+            while (databases.next()) {
+                System.out.println(databases.getString(1));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }
